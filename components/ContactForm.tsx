@@ -90,6 +90,11 @@ export default function ContactForm() {
         message: formText.success,
       });
     } catch {
+      // Un jeton Turnstile ne sert qu'une fois : après un échec, on en
+      // redemande un nouveau pour que le prochain essai soit accepté.
+      setTurnstileToken("");
+      window.turnstile?.reset();
+
       setStatus({
         type: "error",
         message: formText.unknownError,
